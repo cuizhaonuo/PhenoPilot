@@ -1,0 +1,150 @@
+[project]
+name = "phenopilot"
+version = "0.1.0"
+description = "Conversational plant phenotyping research agent built on the Claude Agent SDK"
+readme = "README.md"
+license = { text = "Proprietary" }
+authors = [{ name = "PhenoPilot Team" }]
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    # Agent runtime: Claude Agent SDK is the only agent framework (tech-stack.md).
+    "claude-agent-sdk==0.2.147",
+    # The SDK's in-process MCP code targets the mcp 1.x lowlevel API;
+    # mcp 2.x removed Server.request_handlers and is not compatible.
+    "mcp>=1.23,<2",
+    # Schema layer (tech-stack.md: Pydantic v2 + JSON Schema).
+    "pydantic>=2.9,<3",
+    # Basic data processing lives in the default group (tech-stack.md section 6).
+    "numpy>=1.26,<3",
+    "pandas>=2.2,<3",
+    "pyarrow>=17,<22",
+]
+
+[project.optional-dependencies]
+vision = [
+    "pillow>=10.4,<12",
+    "opencv-python-headless>=4.10,<5",
+    "pycocotools>=2.0.8,<3",
+    "scipy>=1.13,<2",
+    "statsmodels>=0.14.2,<1",
+    "matplotlib>=3.9,<4",
+    "seaborn>=0.13,<1",
+    "torch>=2.4,<3",
+    "torchvision>=0.19,<1",
+    "transformers>=4.44,<5",
+    "huggingface-hub>=0.24,<1",
+]
+train = [
+    "datasets>=3,<5",
+    "accelerate>=1,<2",
+    "peft>=0.13,<1",
+    "albumentations>=1.4,<3",
+]
+dev = [
+    "pytest>=8.3,<9",
+    "anyio>=4.4,<5",
+    "ruff>=0.8,<1",
+    "mypy>=1.13,<2",
+    "pandas-stubs>=2.2,<3",
+    "types-Pillow>=10,<11",
+]
+
+[project.scripts]
+phenopilot = "phenopilot.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/phenopilot"]
+
+[tool.uv]
+package = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+extend-exclude = ["runs", "models"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "N",   # pep8-naming
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "SIM", # flake8-simplify
+    "RUF", # ruff-specific rules
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests may use fixtures as arguments, long parametrizations, and asserts.
+"tests/*" = ["B011", "SIM117"]
+
+[tool.ruff.lint.flake8-quotes]
+docstring-quotes = "double"
+
+[tool.ruff.lint.pycodestyle]
+max-doc-length = 100
+
+[tool.ruff.lint.extend-per-file-ignores]
+# Chinese copy uses fullwidth punctuation (，、；) by design.
+"src/phenopilot/agents/registry.py" = ["RUF001", "RUF002", "RUF003"]
+"src/phenopilot/agents/routing.py" = ["RUF001", "RUF002", "RUF003"]
+"src/phenopilot/tools/workflow_tools.py" = ["RUF001", "RUF002", "RUF003"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+mypy_path = "src"
+packages = ["phenopilot"]
+exclude = ["build", "dist", "runs"]
+
+[[tool.mypy.overrides]]
+# Optional OTel extra may not be installed in every environment.
+module = ["opentelemetry", "opentelemetry.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# Third-party vision/training libraries are only needed by domain extras and
+# carry incomplete stubs; domain modules that import them override locally.
+module = [
+    "cv2",
+    "torch",
+    "torchvision",
+    "transformers",
+    "huggingface_hub",
+    "datasets",
+    "accelerate",
+    "peft",
+    "albumentations",
+    "pycocotools",
+    "seaborn",
+    "statsmodels",
+    "scipy",
+    "statsmodels.formula.api",
+    "statsmodels.stats.anova",
+    "statsmodels.stats.multicomp",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "integration: SDK integration tests (may stub the CLI transport)",
+    "security: security tests, release blocking on failure",
+    "evals: routing/behavior evaluation tests",
+    "slow: torch/CPU training tests (minutes)",
+]
+filterwarnings = [
+    "error",
+    "ignore::DeprecationWarning:websockets.*",
+    "ignore:websockets.legacy is deprecated:DeprecationWarning",
+    "ignore::DeprecationWarning:anyio.*",
+]

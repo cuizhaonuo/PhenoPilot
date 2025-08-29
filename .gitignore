@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+uv.lock.bak
+
+# Run artifacts are traceable but never committed to source control (AGENTS.md)
+runs/
+
+# Model weights are recorded in models/registry.json, never committed
+models/weights/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+
+# Environment and secrets
+.env
+.env.*
+*.key
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+
+# 本地知识库与测试（按项目要求不入库）
+memory-bank/
+tests/
+
+# Agent 配置文件（按项目要求不入库）
+AGENTS.md
+CLAUDE.md
+
+# 训练运行产物（PP-208 e2e）
+models/training/
