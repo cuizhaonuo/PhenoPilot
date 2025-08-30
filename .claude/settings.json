@@ -1,0 +1,74 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "TodoWrite",
+      "TaskCreate",
+      "TaskUpdate",
+      "TaskGet",
+      "TaskList",
+      "mcp__phenopilot__inspect_dataset",
+      "mcp__phenopilot__list_vision_models",
+      "mcp__phenopilot__validate_model_compatibility",
+      "mcp__phenopilot__compute_phenotypic_traits",
+      "mcp__phenopilot__merge_metadata",
+      "mcp__phenopilot__validate_run_artifacts"
+    ],
+    "ask": [
+      "Bash(git diff:*)",
+      "Bash(git status)",
+      "Bash(git log:*)",
+      "mcp__phenopilot__run_vision_inference",
+      "mcp__phenopilot__run_statistical_analysis"
+    ],
+    "deny": [
+      "Bash(sudo:*)",
+      "Bash(shutdown:*)",
+      "Bash(reboot:*)",
+      "Bash(poweroff:*)",
+      "Bash(mkfs:*)",
+      "Bash(dd if=* of=/dev/*)",
+      "Bash(rm -rf /)",
+      "Bash(rm -rf ~)",
+      "Bash(rm -rf /*)",
+      "Bash(chmod 777:*)",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(scp:*)",
+      "Bash(rsync --rsh:*)",
+      "Bash(nc:*)",
+      "Bash(ssh:*)",
+      "Bash(env)",
+      "Bash(printenv:*)",
+      "Bash(set +x:*)",
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(**/id_rsa*)",
+      "Read(**/.git-credentials)",
+      "Read(**/credentials.json)",
+      "Read(secrets/**)",
+      "Write(.env)",
+      "Write(.env.*)",
+      "Edit(.env)",
+      "Edit(.env.*)",
+      "WebFetch",
+      "WebSearch"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": true,
+    "allowUnsandboxedCommands": false,
+    "excludedCommands": [],
+    "network": {
+      "allow": false,
+      "allowedDomains": [],
+      "allowLocalBinding": false,
+      "allowUnixSockets": []
+    }
+  }
+}
