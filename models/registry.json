@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "registry_version": 3,
+  "description": "PhenoPilot vision model registry. Versions are appended, never overwritten. Model weights are never committed; synthetic reference models are deterministic algorithms defined by `implementation` + `parameters`.",
+  "models": [
+    {
+      "schema_version": "1.0",
+      "model_id": "arabidopsis_rosette_leaf_segmenter",
+      "version": "1.0.0",
+      "task_type": "segmentation",
+      "species": ["arabidopsis"],
+      "organ": "rosette",
+      "traits": ["leaf_count", "average_leaf_area", "projected_leaf_area", "plant_diameter", "plant_perimeter", "compactness", "solidity"],
+      "class_labels": [],
+      "input_spec": {
+        "schema_version": "1.0",
+        "modality": "rgb",
+        "channels": 3,
+        "min_width": 32,
+        "min_height": 32,
+        "preprocessing": []
+      },
+      "implementation": "synthetic_green_blobs",
+      "parameters": {
+        "green_margin": 15,
+        "min_brightness": 40
+      },
+      "weight_path": null,
+      "weight_sha256": null,
+      "library_versions": {
+        "numpy": "locked-by-uv"
+      },
+      "metrics": {},
+      "license": "proprietary",
+      "created_at": "2025-01-01T00:00:00Z",
+      "registered_by": "system",
+      "status": "validated",
+      "applicable_domain": "arabidopsis rosette images with green leaves on soil-like background",
+      "limitations": [
+        "green-dominance threshold; poor under yellowing or low light",
+        "reference implementation for P0 evaluation, not a production model"
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "model_id": "wheat_nutrient_classifier",
+      "version": "1.0.0",
+      "task_type": "classification",
+      "species": ["wheat"],
+      "organ": "leaf",
+      "traits": [],
+      "class_labels": ["healthy", "nitrogen_deficient"],
+      "input_spec": {
+        "schema_version": "1.0",
+        "modality": "rgb",
+        "channels": 3,
+        "min_width": 16,
+        "min_height": 16,
+        "preprocessing": []
+      },
+      "implementation": "synthetic_class_prototype",
+      "parameters": {
+        "class_prototype_hue": {
+          "healthy": 40,
+          "nitrogen_deficient": 20
+        }
+      },
+      "weight_path": null,
+      "weight_sha256": null,
+      "library_versions": {},
+      "metrics": {},
+      "license": "proprietary",
+      "created_at": "2025-01-01T00:00:00Z",
+      "registered_by": "system",
+      "status": "validated",
+      "applicable_domain": "winter wheat leaves; hue-based nutrient stress proxy",
+      "limitations": [
+        "reference implementation: hue proximity to class prototypes"
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "model_id": "potato_leaf_area_regressor",
+      "version": "1.0.0",
+      "task_type": "regression",
+      "species": ["potato"],
+      "organ": "leaf",
+      "traits": ["leaf_area_estimate"],
+      "class_labels": [],
+      "input_spec": {
+        "schema_version": "1.0",
+        "modality": "rgb",
+        "channels": 3,
+        "min_width": 16,
+        "min_height": 16,
+        "preprocessing": []
+      },
+      "implementation": "synthetic_linear_regression",
+      "parameters": {
+        "linear_coefficients": {
+          "intercept": -2.0,
+          "mean_g": 0.05,
+          "mean_b": 0.02
+        }
+      },
+      "weight_path": null,
+      "weight_sha256": null,
+      "library_versions": {},
+      "metrics": {},
+      "license": "proprietary",
+      "created_at": "2025-01-01T00:00:00Z",
+      "registered_by": "system",
+      "status": "validated",
+      "applicable_domain": "potato leaf area proxy from channel means",
+      "limitations": [
+        "reference implementation: linear channel-mean proxy"
+      ]
+    }
+  ]
+}
